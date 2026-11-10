@@ -1,0 +1,147 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InfoCard from '../components/InfoCard.astro';
+---
+
+<Layout title="Home">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">500+ members and growing</p>
+      <h1>if you've been craving community, this is the right place for you.</h1>
+      <p class="hero-sub">
+        alterKNITive is a fiber-arts community built for queer, neurodivergent, disabled,
+        and alternative folks; we're online and in person (in NJ!).
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-dark" href="/events">find an event near you</a>
+        <a class="btn btn-outline" href="https://instagram.com/alterknitive_org" target="_blank" rel="noopener">follow along on instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cards-grid">
+        <InfoCard
+          color="yellow"
+          title="who we are"
+          tagline="a space that feels like home."
+          items={[
+            "where you finally feel like you fit in",
+            "calling all queer, neurodiverse, disabled, alternative folk",
+            "fiber-arts dominant, but all crafts welcome",
+            "a place where creativity and community can thrive",
+          ]}
+          ctaLabel="learn more about us"
+          ctaHref="/get-involved"
+        />
+        <InfoCard
+          color="lavender"
+          title="in-person & virtual events"
+          tagline="a space to make friends and memories."
+          items={[
+            "bi-weekly virtual knitting nights",
+            "monthly in-person Sip & Stitch events",
+            "a growing Discord community",
+          ]}
+          ctaLabel="see upcoming events"
+          ctaHref="/events"
+        />
+        <InfoCard
+          color="mint"
+          title="community resources"
+          tagline="a space that we build together."
+          items={[
+            "fiber-arts patterns and how-to guides",
+            "a little free yarn library",
+            "ways to help your community grow",
+          ]}
+          ctaLabel="browse resources"
+          ctaHref="/resources"
+        />
+      </div>
+    </div>
+  </section>
+  <section class="section quote-section">
+    <div class="wrap quote-inner">
+      <p class="quote">
+        "whether you're new to fiber arts or just looking for a place where you belong,
+        we got you."
+      </p>
+      <a class="btn btn-dark" href="/donate">support the yarn library</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    background: var(--hero-home);
+    padding: 25px 0;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4.6vw, 2.9rem);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--ak-text-soft);
+    max-width: 650px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .quote-section {
+    background: var(--ak-black);
+    color: var(--ak-cream);
+    border-radius: var(--radius-lg);
+    margin: 0 24px 80px;
+  }
+  .quote-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 8px 0;
+  }
+  .quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    max-width: 750px;
+  }
+  .quote-section .btn-dark {
+    background: var(--ak-cream);
+    color: var(--ak-black);
+    border-color: var(--ak-cream);
+  }
+  .quote-section .btn-dark:hover {
+    background: var(--ak-yellow-100);
+  }
+</style>

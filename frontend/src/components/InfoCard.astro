@@ -1,0 +1,68 @@
+---
+interface Props {
+  color: 'yellow' | 'lavender' | 'mint';
+  title: string;
+  tagline: string;
+  items: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+const { color, title, tagline, items, ctaLabel, ctaHref } = Astro.props;
+---
+
+<div class={`info-card color-${color}`}>
+  <h3>{title}</h3>
+  <p class="tagline">{tagline}</p>
+  <ul>
+    {items.map((item) => <li>{item}</li>)}
+  </ul>
+  <a class="btn btn-dark" href={ctaHref}>{ctaLabel}</a>
+</div>
+
+<style>
+  .info-card {
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 100%;
+  }
+  .color-yellow { background: var(--ak-yellow-100); }
+  .color-lavender { background: var(--ak-gray-lavender); }
+  .color-mint { background: var(--ak-mint-100); }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+  .tagline {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid rgba(33, 28, 44, 0.25);
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  li {
+    padding-left: 22px;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    font-weight: 700;
+  }
+  .btn {
+    align-self: flex-start;
+    margin-top: 4px;
+    text-align: center;
+  }
+</style>

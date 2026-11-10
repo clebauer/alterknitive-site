@@ -1,0 +1,166 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const events = [
+  {
+    color: 'mint',
+    title: 'virtual knit night',
+    when: '2nd & 4th Monday · 6:30 – 8:00pm',
+    where: 'Discord · link shared on sign-up',
+    desc: 'Grab your current project and hop on with us. All skill levels, all fibers; knitting, crochet, cross-stitch, you name it.',
+  },
+  {
+    color: 'yellow',
+    title: 'sip & stitch',
+    when: '2nd Saturday · 12:00 – 4:00pm',
+    where: 'Sierra Coffee Group · Lyndhurst, NJ',
+    desc: 'Our monthly in-person meetup. Come for an afternoon, or drop by for an hour; all skill levels welcome, we will teach.',
+  },
+  {
+    color: 'lavender',
+    title: 'virtual admin hour',
+    when: '1st & 3rd Monday · 6:30 – 8:00pm',
+    where: 'Discord',
+    desc: 'Open planning time for anyone who wants to help shape what AlterKNITive does next.',
+  },
+];
+---
+
+<Layout title="Events">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">come sit with us</p>
+      <h1>in-person & virtual events</h1>
+      <p class="sub">a space to make friends and memories: pick whatever fits your week.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap events-list">
+      {events.map((e) => (
+        <div class={`event-card color-${e.color}`}>
+          <div class="event-main">
+            <h3>{e.title}</h3>
+            <p class="event-desc">{e.desc}</p>
+          </div>
+          <div class="event-meta">
+            <p><strong>when</strong><br />{e.when}</p>
+            <p><strong>where</strong><br />{e.where}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="wrap cta-inner">
+      <h2>want the full calendar?</h2>
+      <p>RSVP and see every upcoming date on Meetup, or join our Discord for real-time updates.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-dark" href="https://meetup.com/alterknitive" target="_blank" rel="noopener">view on meetup</a>
+        <a class="btn btn-outline" href="https://discord.gg/alterknitive" target="_blank" rel="noopener">join the discord</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: var(--hero-events);
+    padding: 64px 0 56px;
+    text-align: center;
+  }
+  .page-hero h1 {
+    font-size: clamp(2rem, 4.5vw, 2.8rem);
+    font-weight: 700;
+    margin: 10px 0;
+    text-wrap: balance;
+  }
+  .page-hero .sub {
+    color: var(--ak-text-soft);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .event-card {
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+  }
+  .color-mint { background: var(--ak-mint-100); }
+  .color-yellow { background: var(--ak-yellow-100); }
+  .color-lavender { background: var(--ak-gray-lavender); }
+
+  .event-main {
+    flex: 2;
+    min-width: 240px;
+  }
+  .event-main h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+  .event-desc {
+    color: var(--ak-text-soft);
+    line-height: 1.5;
+  }
+  .event-meta {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.95rem;
+  }
+  .event-meta strong {
+    font-family: var(--font-display);
+  }
+
+  .cta-section {
+    background: var(--ak-black);
+    color: var(--ak-cream);
+    border-radius: var(--radius-lg);
+    margin: 0 24px 80px;
+    text-align: center;
+  }
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .cta-inner h2 {
+    font-size: 1.8rem;
+  }
+  .cta-inner p {
+    opacity: 0.85;
+    max-width: 440px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .cta-section .btn-dark {
+    background: var(--ak-cream);
+    color: var(--ak-black);
+    border-color: var(--ak-cream);
+  }
+  .cta-section .btn-outline {
+    color: var(--ak-cream);
+    border-color: var(--ak-cream);
+  }
+  .cta-section .btn-outline:hover {
+    background: var(--ak-cream);
+    color: var(--ak-black);
+  }
+</style>

@@ -1,0 +1,224 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// #todo cassie + jessie: swap these placeholder blurbs for a couple lines about us
+const leads = [
+  {
+    name: 'Cassie',
+    role: 'founder',
+    email: 'cassie@alterknitive.org',
+    blurb: 'Started AlterKNITive in 2023 and has been building it ever since: the website, the events, the yarn library, all of it.',
+    color: 'yellow',
+  },
+  {
+    name: 'Jessie',
+    role: 'co-lead',
+    email: 'jessie@alterknitive.org',
+    blurb: "Helps steer where AlterKNITive goes next: growth, partnerships, and getting more people in the door.",
+    color: 'mint',
+  },
+];
+---
+
+<Layout title="About">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">who we are</p>
+      <h1>a community built on purpose</h1>
+      <p class="sub">
+        AlterKNITive started with one person and a pair of needles.
+        It's grown into a space for anyone who's been looking for one.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap mission-block">
+      <div class="mission-text">
+        <h2>our mission</h2>
+        <p>
+          We exist for people who haven't found their fit elsewhere: queer, neurodivergent,
+          disabled, and alternative folks who want a community that gets them. We want this to be
+          somewhere you can't find anywhere else: not just a group chat, but a real place with
+          real people, where you can make friends in person and not only online.
+        </p>
+      </div>
+      <div class="mission-stats">
+        <div class="stat">
+          <strong>2023</strong>
+          <span>founded</span>
+        </div>
+        <div class="stat">
+          <strong>500+</strong>
+          <span>members and counting</span>
+        </div>
+        <div class="stat">
+          <strong>1 → many</strong>
+          <span>grown by the community itself</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">leadership</h2>
+      <p class="sub" style="margin: 10px 0 28px;">Two people, doing their best to make this sustainable.</p>
+      <div class="leads-grid">
+        {leads.map((lead) => (
+          <div class={`lead-card color-${lead.color}`}>
+            <h3>{lead.name}</h3>
+            <p class="role">{lead.role}</p>
+            <p class="blurb">{lead.blurb}</p>
+            <a class="btn btn-dark" href={`mailto:${lead.email}`}>{lead.email}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="wrap cta-inner">
+      <h2>general questions?</h2>
+      <p>For anything that isn't leadership-specific, this inbox reaches both of us.</p>
+      <a class="btn btn-dark" href="mailto:hello@alterknitive.org">hello@alterknitive.org</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: var(--hero-about);
+    padding: 64px 0 56px;
+    text-align: center;
+  }
+  .page-hero h1 {
+    font-size: clamp(2rem, 4.5vw, 2.8rem);
+    font-weight: 700;
+    margin: 10px 0;
+    text-wrap: balance;
+  }
+  .page-hero .sub {
+    color: var(--ak-text-soft);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .mission-block {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+  @media (max-width: 760px) {
+    .mission-block { grid-template-columns: 1fr; }
+  }
+  .mission-text {
+    background: var(--ak-gray-lavender);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+  }
+  .mission-text h2 {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+  }
+  .mission-text p {
+    line-height: 1.6;
+    color: var(--ak-text);
+  }
+  .mission-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .stat {
+    background: var(--ak-yellow-100);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stat:nth-child(2) { background: var(--ak-mint-100); }
+  .stat:nth-child(3) { background: var(--ak-pink-100); }
+  .stat strong {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    display: block;
+  }
+  .stat span {
+    font-size: 0.85rem;
+    color: var(--ak-text-soft);
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+  .leads-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 640px) {
+    .leads-grid { grid-template-columns: 1fr; }
+  }
+  .lead-card {
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lead-card h3 {
+    font-size: 1.4rem;
+  }
+  .lead-card .role {
+    text-transform: lowercase;
+    font-weight: 700;
+    color: var(--ak-mauve);
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+  .lead-card .blurb {
+    color: var(--ak-text);
+    line-height: 1.5;
+    flex: 1;
+    margin: 6px 0 10px;
+  }
+  .lead-card .btn {
+    align-self: flex-start;
+    font-size: 0.85rem;
+  }
+  .color-yellow { background: var(--ak-yellow-100); }
+  .color-mint { background: var(--ak-mint-100); }
+
+  .cta-section {
+    background: var(--ak-black);
+    color: var(--ak-cream);
+    border-radius: var(--radius-lg);
+    margin: 0 24px 80px;
+    text-align: center;
+  }
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .cta-inner h2 {
+    font-size: 1.8rem;
+  }
+  .cta-inner p {
+    opacity: 0.85;
+    max-width: 440px;
+  }
+  .cta-section .btn-dark {
+    background: var(--ak-cream);
+    color: var(--ak-black);
+    border-color: var(--ak-cream);
+  }
+  .cta-section .btn-dark:hover {
+    background: var(--ak-yellow-100);
+  }
+</style>

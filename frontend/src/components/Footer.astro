@@ -1,0 +1,104 @@
+---
+import LogoHeart from '../assets/logo-heart.png';
+import { Image } from 'astro:assets';
+const year = new Date().getFullYear();
+
+// #todo discord and facebook links below are placeholders, same as in the header
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <Image src={LogoHeart} alt="AlterKNITive heart logo" width={44} height={44} />
+      <div>
+        <strong>AlterKNITive</strong>
+        <p>the fiber arts community where you belong</p>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h4>explore</h4>
+        <a href="/about">about</a>
+        <a href="/events">events</a>
+        <a href="/resources">resources</a>
+        <a href="/get-involved">get involved</a>
+        <a href="/donate">donate</a>
+      </div>
+      <div>
+        <h4>connect</h4>
+        <a href="https://instagram.com/alterknitive_org" target="_blank" rel="noopener">instagram</a>
+        <a href="https://discord.gg/alterknitive" target="_blank" rel="noopener">discord</a>
+        <a href="https://facebook.com/alterknitive" target="_blank" rel="noopener">facebook</a>
+        <a href="mailto:hello@alterknitive.org">hello@alterknitive.org</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; {year} AlterKNITive. queer & neurodivergent-led, all skill levels welcome.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ak-black);
+    color: var(--ak-cream);
+    padding-top: 48px;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+    padding-bottom: 32px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 320px;
+  }
+  .footer-brand :global(img) {
+    border-radius: 50%;
+    background: var(--ak-cream);
+  }
+  .footer-brand strong {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+  .footer-brand p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 56px;
+  }
+  .footer-links h4 {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    margin-bottom: 10px;
+  }
+  .footer-links a {
+    display: block;
+    text-decoration: none;
+    color: var(--ak-cream);
+    opacity: 0.9;
+    font-size: 0.9rem;
+    padding: 4px 0;
+  }
+  .footer-links a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    border-top: 1px solid rgba(253, 251, 246, 0.15);
+    padding: 18px 24px;
+    font-size: 0.78rem;
+    opacity: 0.65;
+  }
+</style>

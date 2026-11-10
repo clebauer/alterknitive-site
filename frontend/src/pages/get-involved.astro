@@ -1,0 +1,140 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// #todo placeholder form action: create email link!
+const newsletterAction = 'https://buttondown.email/api/emails/embed-subscribe/alterknitive';
+---
+
+<Layout title="Get Involved">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">help us grow</p>
+      <h1>get involved</h1>
+      <p class="sub">AlterKNITive runs on volunteers. However much time you have, there's a place for you.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap involve-grid">
+      <div class="involve-card color-lavender">
+        <h3>leadership positions</h3>
+        <p>We're growing past one person! Help run events, social media, or admin. Flexible hours, real impact.</p>
+        <a class="btn btn-dark" href="mailto:hello@alterknitive.org?subject=Interested%20in%20a%20leadership%20role">apply for a leadership role</a>
+      </div>
+      <div class="involve-card color-mint">
+        <h3>host or co-host an event</h3>
+        <p>Run a virtual knit night, or help host the monthly Sip & Stitch. We'll support you the whole way.</p>
+        <a class="btn btn-dark" href="mailto:hello@alterknitive.org?subject=I%20want%20to%20host%20an%20event">reach out</a>
+      </div>
+      <div class="involve-card color-yellow">
+        <h3>donate supplies</h3>
+        <p>Yarn, needles, or notions you're not using anymore go straight into the little free yarn library.</p>
+        <a class="btn btn-dark" href="/resources">see what's needed</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section newsletter-section">
+    <div class="wrap newsletter-inner">
+      <h2>stay in the loop</h2>
+      <p>One email a month: new events, yarn library updates, and ways to help.</p>
+      <form class="newsletter-form" action={newsletterAction} method="post" target="_blank">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" />
+        <button class="btn btn-dark" type="submit">sign up</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: var(--hero-get-involved);
+    padding: 64px 0 56px;
+    text-align: center;
+  }
+  .page-hero h1 {
+    font-size: clamp(2rem, 4.5vw, 2.8rem);
+    font-weight: 700;
+    margin: 10px 0;
+    text-wrap: balance;
+  }
+  .page-hero .sub {
+    color: var(--ak-text-soft);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .involve-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 860px) {
+    .involve-grid { grid-template-columns: 1fr; }
+  }
+  .involve-card {
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .involve-card h3 {
+    font-size: 1.25rem;
+  }
+  .involve-card p {
+    color: var(--ak-text-soft);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+  .involve-card .btn {
+    align-self: flex-start;
+  }
+  .color-lavender { background: var(--ak-gray-lavender); }
+  .color-mint { background: var(--ak-mint-100); }
+  .color-yellow { background: var(--ak-yellow-100); }
+
+  .newsletter-section {
+    background: var(--ak-black);
+    color: var(--ak-cream);
+    border-radius: var(--radius-lg);
+    margin: 0 24px 80px;
+    text-align: center;
+  }
+  .newsletter-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .newsletter-inner h2 {
+    font-size: 1.8rem;
+  }
+  .newsletter-inner p {
+    opacity: 0.85;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .newsletter-form input {
+    padding: 14px 18px;
+    border-radius: 999px;
+    border: none;
+    min-width: 260px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+  }
+  .newsletter-form .btn-dark {
+    background: var(--ak-cream);
+    color: var(--ak-black);
+    border-color: var(--ak-cream);
+  }
+  .newsletter-form .btn-dark:hover {
+    background: var(--ak-yellow-100);
+  }
+</style>

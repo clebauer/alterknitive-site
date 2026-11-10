@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// #todo these are placeholder links, not real ones
+const knitForFoodUrl = 'https://knitforfood.com/alterknitive';
+const venmoUrl = 'https://venmo.com/alterknitive';
+---
+
+<Layout title="Donate">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">knit for food</p>
+      <h1>two ways to donate</h1>
+      <p class="sub">Every dollar goes back into the little free yarn library and our in-person events.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap donate-grid">
+      <div class="donate-card">
+        <h3>KnitForFood</h3>
+        <p>Donate directly through KnitForFood, under AlterKNITive.</p>
+        <a class="btn btn-dark" href={knitForFoodUrl} target="_blank" rel="noopener">donate via knitforfood</a>
+      </div>
+      <div class="donate-card">
+        <h3>Venmo</h3>
+        <p>Include "AlterKNITive" or "Knit for Food" in your memo and we'll route it to the fund.</p>
+        <a class="btn btn-dark" href={venmoUrl} target="_blank" rel="noopener">donate via venmo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="note-card">
+        <p>
+          Not able to donate right now? You can still help by dropping off unused yarn, needles,
+          or notions at a Sip & Stitch for the <a href="/resources">little free yarn library</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: var(--hero-donate);
+    padding: 64px 0 56px;
+    text-align: center;
+  }
+  .page-hero h1 {
+    font-size: clamp(2rem, 4.5vw, 2.8rem);
+    font-weight: 700;
+    margin: 10px 0;
+    text-wrap: balance;
+  }
+  .page-hero .sub {
+    color: var(--ak-text-soft);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .donate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 640px) {
+    .donate-grid { grid-template-columns: 1fr; }
+  }
+  .donate-card {
+    background: var(--ak-yellow-100);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .donate-card:nth-child(2) {
+    background: var(--ak-mint-100);
+  }
+  .donate-card h3 {
+    font-size: 1.4rem;
+  }
+  .donate-card p {
+    color: var(--ak-text-soft);
+    max-width: 320px;
+  }
+
+  .note-card {
+    background: var(--ak-gray-lavender);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .note-card a {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+</style>

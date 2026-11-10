@@ -1,0 +1,157 @@
+:root {
+  --ak-black: #15131a;
+  --ak-cream: #fdfbf6;
+  --ak-lavender-50: #f1ecfb;
+  --ak-lavender-100: #e4daf8;
+  --ak-lavender-200: #d3c3f0;
+  --ak-mint-100: #cdf1e7;
+  --ak-mint-200: #a9e6d6;
+  --ak-yellow-100: #fbefa6;
+  --ak-yellow-200: #f6e27c;
+  --ak-pink-100: #f8d2de;
+  --ak-gray-lavender: #dbd7e6;
+  --ak-text: #211c2c;
+  --ak-text-soft: #47425c;   /* was #55506a */
+  --ak-mauve: #8c6b63;
+  --ak-border: #211c2c;
+
+  /* lora reads clearly at heading sizes without the thin/thick contrast that made playfair hard to read */
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  /* atkinson hyperlegible is built for readability (low vision, dyslexia), a good fit for body copy */
+  --font-body: "Atkinson Hyperlegible", "Quicksand", system-ui, sans-serif;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --shadow-soft: 0 10px 30px rgba(33, 28, 44, 0.08);
+}
+/* rainbow stops: change a color here and every header using it updates.
+   kept pastel on purpose so the dark header text stays easy to read. */
+:root {
+  --rainbow-red:    #fbc9c9;
+  --rainbow-orange: #fcdcbd;
+  --rainbow-yellow: #fcf1b4;
+  --rainbow-green:  #cdf1d6;
+  --rainbow-blue:   #cfe6fa;
+  --rainbow-purple: #e4d9f7;
+}
+
+/* hero colors: the one place to change every page's header.
+   each one is a left-to-right gradient. mix any stops above,
+   or paste in a hex code. a solid color works too. */
+:root {
+  --hero-home:         linear-gradient(90deg, var(--rainbow-red), var(--rainbow-orange), var(--rainbow-yellow), var(--rainbow-green), var(--rainbow-blue), var(--rainbow-purple));
+  --hero-about:        linear-gradient(90deg, var(--rainbow-red), var(--rainbow-orange));
+  --hero-events:       linear-gradient(90deg, var(--rainbow-orange), var(--rainbow-yellow));
+  --hero-get-involved: linear-gradient(90deg, var(--rainbow-yellow), var(--rainbow-green));
+  --hero-donate:       linear-gradient(90deg, var(--rainbow-green), var(--rainbow-blue));
+  --hero-resources:    linear-gradient(90deg, var(--rainbow-blue), var(--rainbow-purple));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ak-text);
+  background: var(--ak-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 2px solid var(--ak-black);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.btn-dark {
+  background: var(--ak-black);
+  color: var(--ak-cream);
+}
+
+.btn-dark:hover {
+  background: var(--ak-text);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ak-black);
+}
+
+.btn-outline:hover {
+  background: var(--ak-black);
+  color: var(--ak-cream);
+  transform: translateY(-1px);
+}
+
+.eyebrow {
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ak-mauve);
+}
+
+/* the mauve eyebrow is too faint on saturated headers, so go dark there */
+.hero .eyebrow,
+.page-hero .eyebrow {
+  color: var(--ak-text);
+}
+
+.section {
+  padding: 72px 0;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 48px 0;
+  }
+}
