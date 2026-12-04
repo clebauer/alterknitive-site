@@ -18,7 +18,8 @@
 }
 
 /* each card's stripe + tag color comes from --accent */
-.accent-mint     { --accent: var(--rainbow-green); }
+.accent-mint     { --accent: var(--rainbow-green);  }
+.accent-pink     { --accent: var(--rainbow-red);    }
 .accent-yellow   { --accent: var(--rainbow-yellow); }
 .accent-lavender { --accent: var(--rainbow-purple); }
 

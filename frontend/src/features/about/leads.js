@@ -16,7 +16,7 @@ export const leads = [
     email: 'jessie@alterknitive.org',
     photo: null,
     blurb: 'helps steer where AlterKNITive goes next: growth, partnerships, and getting more people in the door.',
-    color: 'mint',
+    color: 'pink',
   },
 ]
 
