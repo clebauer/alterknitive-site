@@ -1,0 +1,11 @@
+:root {
+  /* lora reads clearly at heading sizes without the thin/thick contrast that made playfair hard to read */
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  /* atkinson hyperlegible is built for readability (low vision, dyslexia), a good fit for body copy */
+  --font-body: "Atkinson Hyperlegible", "Quicksand", system-ui, sans-serif;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --shadow-soft: 0 10px 30px rgba(33, 28, 44, 0.08);
+}

@@ -1,0 +1,41 @@
+:root {
+  --ak-black: #15131a;
+  --ak-cream: #fdfbf6;
+  --ak-lavender-50: #f1ecfb;
+  --ak-lavender-100: #e4daf8;
+  --ak-lavender-200: #d3c3f0;
+  --ak-mint-100: #cdf1e7;
+  --ak-mint-200: #a9e6d6;
+  --ak-yellow-100: #fbefa6;
+  --ak-yellow-200: #f6e27c;
+  --ak-pink-100: #f8d2de;
+  --ak-gray-lavender: #dbd7e6;
+  --ak-text: #211c2c;
+  --ak-text-soft: #47425c;   /* was #55506a */
+  --ak-mauve: #8c6b63;
+  --ak-border: #211c2c;
+}
+
+/* rainbow stops: change a color here and every header using it updates.
+   kept pastel on purpose so the dark header text stays easy to read. */
+:root {
+  --rainbow-red:    #fbc9c9;
+  --rainbow-orange: #fcdcbd;
+  --rainbow-yellow: #fcf1b4;
+  --rainbow-green:  #cdf1d6;
+  --rainbow-blue:   #cfe6fa;
+  --rainbow-purple: #e4d9f7;
+}
+
+/* hero colors: the one place to change every page's header.
+   each one is a left-to-right gradient. mix any stops above,
+   or paste in a hex code. a solid color works too.
+   PageHero picks one with its `hero` prop, e.g. hero="about" -> --hero-about */
+:root {
+  --hero-home:         linear-gradient(90deg, var(--rainbow-red), var(--rainbow-orange), var(--rainbow-yellow), var(--rainbow-green), var(--rainbow-blue), var(--rainbow-purple));
+  --hero-about:        linear-gradient(90deg, var(--rainbow-red), var(--rainbow-orange));
+  --hero-events:       linear-gradient(90deg, var(--rainbow-orange), var(--rainbow-yellow));
+  --hero-get-involved: linear-gradient(90deg, var(--rainbow-yellow), var(--rainbow-green));
+  --hero-donate:       linear-gradient(90deg, var(--rainbow-green), var(--rainbow-blue));
+  --hero-resources:    linear-gradient(90deg, var(--rainbow-blue), var(--rainbow-purple));
+}

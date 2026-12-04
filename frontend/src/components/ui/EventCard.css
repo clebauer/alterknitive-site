@@ -1,0 +1,36 @@
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.event-card {
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+}
+.event-main {
+  flex: 2;
+  min-width: 240px;
+}
+.event-main h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+.event-desc {
+  color: var(--ak-text-soft);
+  line-height: 1.5;
+}
+.event-meta {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+.event-meta strong {
+  font-family: var(--font-display);
+}

@@ -1,0 +1,35 @@
+.leads-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+@media (max-width: 640px) {
+  .leads-grid { grid-template-columns: 1fr; }
+}
+.lead-card {
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lead-card h3 {
+  font-size: 1.4rem;
+}
+.lead-card .role {
+  text-transform: lowercase;
+  font-weight: 700;
+  color: var(--ak-mauve);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+.lead-card .blurb {
+  color: var(--ak-text);
+  line-height: 1.5;
+  flex: 1;
+  margin: 6px 0 10px;
+}
+.lead-card .btn {
+  align-self: flex-start;
+  font-size: 0.85rem;
+}

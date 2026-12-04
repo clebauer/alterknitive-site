@@ -1,0 +1,166 @@
+@import './styles/colors.css';
+@import './styles/variables.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ak-text);
+  background: var(--ak-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- keyboard focus ----------
+   a thick, high-contrast ring whenever someone tabs to a link, button, or field */
+
+:focus-visible {
+  outline: 3px solid var(--ak-black);
+  outline-offset: 3px;
+}
+.site-footer :focus-visible,
+.cta-section :focus-visible {
+  outline-color: var(--ak-cream);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 2px solid var(--ak-black);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.btn-dark {
+  background: var(--ak-black);
+  color: var(--ak-cream);
+}
+
+.btn-dark:hover {
+  background: var(--ak-text);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ak-black);
+}
+
+.btn-outline:hover {
+  background: var(--ak-black);
+  color: var(--ak-cream);
+  transform: translateY(-1px);
+}
+
+/* a row of buttons, centered and wrapping */
+.button-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ---------- text ---------- */
+
+.eyebrow {
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ak-mauve);
+}
+
+/* the mauve eyebrow is too faint on saturated headers, so go dark there */
+.hero .eyebrow,
+.page-hero .eyebrow {
+  color: var(--ak-text);
+}
+
+.section-title {
+  font-size: 1.8rem;
+}
+
+.section-sub {
+  color: var(--ak-text-soft);
+  margin: 10px 0 28px;
+}
+
+/* ---------- layout ---------- */
+
+.section {
+  padding: 72px 0;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 48px 0;
+  }
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- card colors (shared by every card on the site) ---------- */
+
+.color-yellow   { background: var(--ak-yellow-100); }
+.color-mint     { background: var(--ak-mint-100); }
+.color-lavender { background: var(--ak-gray-lavender); }
+.color-pink     { background: var(--ak-pink-100); }

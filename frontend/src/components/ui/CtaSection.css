@@ -1,0 +1,38 @@
+.cta-section {
+  background: var(--ak-black);
+  color: var(--ak-cream);
+  border-radius: var(--radius-lg);
+  margin: 0 24px 80px;
+  text-align: center;
+}
+.cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.cta-inner h2 {
+  font-size: 1.8rem;
+}
+.cta-inner p {
+  opacity: 0.85;
+  max-width: 440px;
+}
+
+/* buttons flip to light on the dark background */
+.cta-section .btn-dark {
+  background: var(--ak-cream);
+  color: var(--ak-black);
+  border-color: var(--ak-cream);
+}
+.cta-section .btn-dark:hover {
+  background: var(--ak-yellow-100);
+}
+.cta-section .btn-outline {
+  color: var(--ak-cream);
+  border-color: var(--ak-cream);
+}
+.cta-section .btn-outline:hover {
+  background: var(--ak-cream);
+  color: var(--ak-black);
+}

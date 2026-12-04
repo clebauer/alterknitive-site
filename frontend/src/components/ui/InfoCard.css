@@ -1,0 +1,42 @@
+/* everything is nested under .info-card so it can't leak onto other pages */
+.info-card {
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
+}
+.info-card h3 {
+  font-size: 1.5rem;
+}
+.info-card .tagline {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid rgba(33, 28, 44, 0.25);
+}
+.info-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.info-card li {
+  padding-left: 22px;
+  position: relative;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.info-card li::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  font-weight: 700;
+}
+.info-card .btn {
+  align-self: flex-start;
+  margin-top: 4px;
+  text-align: center;
+}

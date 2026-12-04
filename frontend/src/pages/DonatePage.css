@@ -1,0 +1,35 @@
+.donate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 640px) {
+  .donate-grid { grid-template-columns: 1fr; }
+}
+.donate-card {
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.donate-card h3 {
+  font-size: 1.4rem;
+}
+.donate-card p {
+  color: var(--ak-text-soft);
+  max-width: 320px;
+}
+
+.note-card {
+  background: var(--ak-gray-lavender);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  text-align: center;
+}
+.note-card a {
+  font-weight: 700;
+  text-decoration: underline;
+}

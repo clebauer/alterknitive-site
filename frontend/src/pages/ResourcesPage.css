@@ -1,0 +1,13 @@
+.resource-card {
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+.resource-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+.resource-card p {
+  color: var(--ak-text-soft);
+  line-height: 1.5;
+  font-size: 0.95rem;
+}

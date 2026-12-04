@@ -1,0 +1,43 @@
+.involve-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 860px) {
+  .involve-grid { grid-template-columns: 1fr; }
+}
+.involve-card {
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.involve-card h3 {
+  font-size: 1.25rem;
+}
+.involve-card p {
+  color: var(--ak-text-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex: 1;
+}
+.involve-card .btn {
+  align-self: flex-start;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.newsletter-form input {
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: none;
+  min-width: 260px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}

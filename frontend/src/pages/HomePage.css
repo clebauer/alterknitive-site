@@ -1,0 +1,23 @@
+.hero {
+  background: var(--hero-home);
+  padding: 25px 0;
+}
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  font-weight: 700;
+  text-wrap: balance;
+}
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--ak-text-soft);
+  max-width: 650px;
+}
