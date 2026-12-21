@@ -104,12 +104,9 @@
   color: var(--ak-mauve);
 }
 
-.socials svg {
+.socials a[aria-label="Meetup"] svg {
   width: 28px;
   height: 28px;
-}
-.socials {
-  gap: 16px;
 }
 
 @media (max-width: 860px) {
