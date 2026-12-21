@@ -104,6 +104,14 @@
   color: var(--ak-mauve);
 }
 
+.socials svg {
+  width: 28px;
+  height: 28px;
+}
+.socials {
+  gap: 16px;
+}
+
 @media (max-width: 860px) {
   .main-nav,
   .socials:not(.socials-always) {
@@ -116,3 +124,4 @@
     display: flex;
   }
 }
+
