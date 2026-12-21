@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import logo from '../../assets/logo-heart.png'
 import { navItems } from './navItems'
 import { links } from '../../features/site/links'
-import { InstagramIcon, DiscordIcon, FacebookIcon } from '../ui/SocialIcons'
+import { InstagramIcon, MeetupIcon, DiscordIcon, FacebookIcon } from '../ui/SocialIcons'
 import './Header.css'
 
 // landing = the temporary one-page site: no nav, no menu, nothing that clicks through
@@ -55,6 +55,11 @@ export default function Header({ landing = false }) {
             {links.instagram.show && (
               <a href={links.instagram.url} target="_blank" rel="noopener" aria-label="Instagram">
                 <InstagramIcon />
+              </a>
+            )}
+            {links.meetup.show && (
+              <a href={links.meetup.url} target="_blank" rel="noopener" aria-label="Meetup">
+                <MeetupIcon />
               </a>
             )}
             {links.discord.show && (
