@@ -1,7 +1,7 @@
 import { links } from '../site/links'
 
 // onLanding + short: shown on the temporary one-page site (LandingPage.jsx)
-// virtual events use `whereOnline` while discord is hidden (see showDiscord in links.js)
+// virtual events use `whereOnline` while discord is hidden (see discord.show in links.js)
 export const events = [
   {
     color: 'mint',
@@ -36,4 +36,4 @@ export const events = [
   },
 ]
 
-export const eventWhere = (e) => (e.virtual && !links.showDiscord ? e.whereOnline : e.where)
+export const eventWhere = (e) => (e.virtual && !links.discord.show ? e.whereOnline : e.where)

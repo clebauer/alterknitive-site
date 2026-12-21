@@ -16,9 +16,17 @@ export default function Header({ landing = false }) {
       <div className="announce">
         <div className="wrap announce-inner">
           <span>
-            follow us on instagram{' '}
-            <a href={links.instagram} target="_blank" rel="noopener">{links.instagramHandle}</a>
-            {landing ? '!' : <> and join our <Link to="/get-involved">email list</Link>!</>}
+            {links.instagram.show && (
+              <>
+                follow us on instagram{' '}
+                <a href={links.instagram.url} target="_blank" rel="noopener">{links.instagram.handle}</a>
+              </>
+            )}
+            {links.instagram.show && !landing && ' and '}
+            {!landing && (
+              <>join our <Link to="/get-involved">email list</Link></>
+            )}
+            {(links.instagram.show || !landing) && '!'}
           </span>
         </div>
       </div>
@@ -44,16 +52,18 @@ export default function Header({ landing = false }) {
           )}
 
           <div className={`socials${landing ? ' socials-always' : ''}`} aria-label="Social links">
-            <a href={links.instagram} target="_blank" rel="noopener" aria-label="Instagram">
-              <InstagramIcon />
-            </a>
-            {links.showDiscord && (
-              <a href={links.discord} target="_blank" rel="noopener" aria-label="Discord">
+            {links.instagram.show && (
+              <a href={links.instagram.url} target="_blank" rel="noopener" aria-label="Instagram">
+                <InstagramIcon />
+              </a>
+            )}
+            {links.discord.show && (
+              <a href={links.discord.url} target="_blank" rel="noopener" aria-label="Discord">
                 <DiscordIcon />
               </a>
             )}
-            {links.showFacebook && (
-              <a href={links.facebook} target="_blank" rel="noopener" aria-label="Facebook">
+            {links.facebook.show && (
+              <a href={links.facebook.url} target="_blank" rel="noopener" aria-label="Facebook">
                 <FacebookIcon />
               </a>
             )}

@@ -1,14 +1,26 @@
-// every outside link in one place, so a change here updates the header, footer, and pages.
-// #todo discord and facebook links are placeholders
+// every outside link in one place. for each one, set `show` to true or false:
+// false hides it everywhere on the site (header, footer, buttons, counter) at once.
+// #todo discord link is a placeholder
 export const links = {
-  instagram: 'https://instagram.com/alterknitive_org',
-  instagramHandle: '@alterknitive_org',
-  discord: 'https://discord.gg/alterknitive',
-  facebook: 'https://www.facebook.com/groups/8140883629335911/',
-  meetup: 'https://meetup.com/alterknitive-fiber-artists',
-  email: 'hello@alterknitive.org',
-
-  // flip to true when the real links are ready; every discord/facebook link on the site follows these
-  showDiscord: false,
-  showFacebook: false,
+  instagram: {
+    url: 'https://instagram.com/alterknitive_org',
+    handle: '@alterknitive_org',
+    show: true,
+  },
+  meetup: {
+    url: 'https://www.meetup.com/alterknitive-fiber-arts-community/',
+    show: true,
+  },
+  facebook: {
+    url: 'https://www.facebook.com/groups/8140883629335911/',
+    show: false,
+  },
+  discord: {
+    url: 'https://discord.gg/alterknitive',
+    show: false,
+  },
+  email: {
+    address: 'hello@alterknitive.org',
+    show: true,
+  },
 }

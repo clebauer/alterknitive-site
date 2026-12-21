@@ -8,7 +8,7 @@ import './GetInvolvedPage.css'
 // #todo placeholder form action: create email link!
 const newsletterAction = 'https://buttondown.email/api/emails/embed-subscribe/alterknitive'
 
-const mailto = (subject) => `mailto:${links.email}?subject=${encodeURIComponent(subject)}`
+const mailto = (subject) => `mailto:${links.email.address}?subject=${encodeURIComponent(subject)}`
 
 export default function GetInvolvedPage() {
   return (

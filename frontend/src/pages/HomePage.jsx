@@ -18,7 +18,7 @@ export default function HomePage() {
           </p>
           <div className="button-row">
             <Link className="btn btn-dark" to="/events">find an event near you</Link>
-            <a className="btn btn-outline" href={links.instagram} target="_blank" rel="noopener">
+            <a className="btn btn-outline" href={links.instagram.url} target="_blank" rel="noopener">
               follow along on instagram
             </a>
           </div>

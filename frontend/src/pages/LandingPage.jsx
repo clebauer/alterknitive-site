@@ -26,7 +26,7 @@ export default function LandingPage() {
           </p>
           <div className="button-row">
             <a className="btn btn-dark" href="#events">find an event</a>
-            <a className="btn btn-outline" href={links.instagram} target="_blank" rel="noopener">
+            <a className="btn btn-outline" href={links.instagram.url} target="_blank" rel="noopener">
               follow on instagram
             </a>
           </div>
@@ -37,7 +37,7 @@ export default function LandingPage() {
         <div className="wrap">
           <div className="landing-head">
             <h2>come sit with us</h2>
-            <a href={links.meetup} target="_blank" rel="noopener">RSVP on meetup →</a>
+            <a href={links.meetup.url} target="_blank" rel="noopener">RSVP on meetup →</a>
           </div>
           <div className="landing-events">
             {landingEvents.map((e) => (
@@ -82,9 +82,9 @@ export default function LandingPage() {
       <div id="contact">
         <CtaSection title="get in touch" text="Questions, ideas, or want to help out? Reach us either way.">
           <div className="button-row">
-            <a className="btn btn-dark" href={`mailto:${links.email}`}>{links.email}</a>
-            <a className="btn btn-outline" href={links.instagram} target="_blank" rel="noopener">
-              DM us {links.instagramHandle}
+            <a className="btn btn-dark" href={`mailto:${links.email.address}`}>{links.email.address}</a>
+            <a className="btn btn-outline" href={links.instagram.url} target="_blank" rel="noopener">
+              DM us {links.instagram.handle}
             </a>
           </div>
         </CtaSection>

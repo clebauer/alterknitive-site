@@ -26,15 +26,15 @@ export default function EventsPage() {
       <CtaSection
         title="want the full calendar?"
         text={
-          links.showDiscord
+          links.discord.show
             ? 'RSVP and see every upcoming date on Meetup, or join our Discord for real-time updates.'
             : 'RSVP and see every upcoming date on Meetup.'
         }
       >
         <div className="button-row">
-          <a className="btn btn-dark" href={links.meetup} target="_blank" rel="noopener">view on meetup</a>
-          {links.showDiscord && (
-            <a className="btn btn-outline" href={links.discord} target="_blank" rel="noopener">join the discord</a>
+          <a className="btn btn-dark" href={links.meetup.url} target="_blank" rel="noopener">view on meetup</a>
+          {links.discord.show && (
+            <a className="btn btn-outline" href={links.discord.url} target="_blank" rel="noopener">join the discord</a>
           )}
         </div>
       </CtaSection>

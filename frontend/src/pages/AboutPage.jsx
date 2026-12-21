@@ -54,7 +54,7 @@ export default function AboutPage() {
         title="general questions?"
         text="For anything that isn't leadership-specific, this inbox reaches both of us."
       >
-        <a className="btn btn-dark" href={`mailto:${links.email}`}>{links.email}</a>
+        <a className="btn btn-dark" href={`mailto:${links.email.address}`}>{links.email.address}</a>
       </CtaSection>
     </Page>
   )

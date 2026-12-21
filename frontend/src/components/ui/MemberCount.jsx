@@ -8,10 +8,10 @@ import './MemberCount.css'
 export default function MemberCount() {
   const parts = []
   if (stats.meetupMembers != null) {
-    parts.push({ label: `${stats.meetupMembers.toLocaleString()} on meetup`, href: links.meetup })
+    parts.push({ label: `${stats.meetupMembers.toLocaleString()} on meetup`, href: links.meetup.url })
   }
   if (stats.instagramFollowers != null) {
-    parts.push({ label: `${stats.instagramFollowers.toLocaleString()} on instagram`, href: links.instagram })
+    parts.push({ label: `${stats.instagramFollowers.toLocaleString()} on instagram`, href: links.instagram.url })
   }
   if (parts.length === 0) return null
 

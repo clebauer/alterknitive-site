@@ -29,10 +29,10 @@ export default function Footer({ landing = false }) {
           )}
           <div>
             <h4>connect</h4>
-            <a href={links.instagram} target="_blank" rel="noopener">instagram</a>
-            {links.showDiscord && <a href={links.discord} target="_blank" rel="noopener">discord</a>}
-            {links.showFacebook && <a href={links.facebook} target="_blank" rel="noopener">facebook</a>}
-            <a href={`mailto:${links.email}`}>{links.email}</a>
+            <a href={links.instagram.url} target="_blank" rel="noopener">instagram</a>
+            {links.discord.show && <a href={links.discord.url} target="_blank" rel="noopener">discord</a>}
+            {links.facebook.show && <a href={links.facebook.url} target="_blank" rel="noopener">facebook</a>}
+            <a href={`mailto:${links.email.address}`}>{links.email.address}</a>
           </div>
         </div>
       </div>
