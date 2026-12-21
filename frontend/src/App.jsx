@@ -1,19 +1,18 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/layout/Layout'
-import HomePage from './pages/HomePage'
-import AboutPage from './pages/AboutPage'
-import EventsPage from './pages/EventsPage'
-import GetInvolvedPage from './pages/GetInvolvedPage'
-import DonatePage from './pages/DonatePage'
-import ResourcesPage from './pages/ResourcesPage'
 import LandingPage from './pages/LandingPage'
 
-// LOCAL-ONLY: the admin page exists only under `npm run dev`.
-// in a production build import.meta.env.DEV is false, so this is removed from the bundle entirely.
-const AdminCounts = import.meta.env.DEV ? lazy(() => import('./features/admin/AdminCounts')) : null
+// VITE_LANDING_ONLY=true (set in Vercel for Production only) makes the live site
+// the landing page at every URL, plus the password-protected /admin.
+// it's read when the site is BUILT, so in that build the other pages below aren't
+// just hidden: their code is left out of the site entirely.
+// locally and on preview deploys it's unset, so you get the full site.
+const landingOnly = import.meta.env.VITE_LANDING_ONLY === 'true'
 
-const adminRoute = AdminCounts && (
+const AdminCounts = lazy(() => import('./features/admin/AdminCounts'))
+
+const adminRoute = (
   <Route
     path="/admin"
     element={
@@ -24,10 +23,17 @@ const adminRoute = AdminCounts && (
   />
 )
 
-// TEMPORARY: when VITE_LANDING_ONLY is "true" (set in Vercel for Production only),
-// the whole site is just the one landing page, at every URL.
-// locally and on preview deploys it's unset, so you get the full site.
-const landingOnly = import.meta.env.VITE_LANDING_ONLY === 'true'
+// full-site pages: only loaded when this isn't the landing-only build
+const pages = landingOnly
+  ? null
+  : {
+      Home: lazy(() => import('./pages/HomePage')),
+      About: lazy(() => import('./pages/AboutPage')),
+      Events: lazy(() => import('./pages/EventsPage')),
+      GetInvolved: lazy(() => import('./pages/GetInvolvedPage')),
+      Donate: lazy(() => import('./pages/DonatePage')),
+      Resources: lazy(() => import('./pages/ResourcesPage')),
+    }
 
 export default function App() {
   if (landingOnly) {
@@ -41,24 +47,28 @@ export default function App() {
     )
   }
 
+  const { Home, About, Events, GetInvolved, Donate, Resources } = pages
+
   return (
-    <Routes>
-      {adminRoute}
+    <Suspense fallback={null}>
+      <Routes>
+        {adminRoute}
 
-      {/* preview the landing page exactly as it'll look live */}
-      <Route path="/landing" element={<Layout landing />}>
-        <Route index element={<LandingPage />} />
-      </Route>
+        {/* preview the landing page exactly as it'll look live */}
+        <Route path="/landing" element={<Layout landing />}>
+          <Route index element={<LandingPage />} />
+        </Route>
 
-      <Route element={<Layout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/events" element={<EventsPage />} />
-        <Route path="/get-involved" element={<GetInvolvedPage />} />
-        <Route path="/donate" element={<DonatePage />} />
-        <Route path="/resources" element={<ResourcesPage />} />
-        <Route path="*" element={<HomePage />} />
-      </Route>
-    </Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/get-involved" element={<GetInvolved />} />
+          <Route path="/donate" element={<Donate />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="*" element={<Home />} />
+        </Route>
+      </Routes>
+    </Suspense>
   )
 }

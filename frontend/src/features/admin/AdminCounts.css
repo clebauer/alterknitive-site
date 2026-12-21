@@ -105,21 +105,8 @@
   font-size: 0.85rem;
 }
 .admin-form input,
-.admin-textarea {
-  font: inherit;
-  font-weight: 400;
-  padding: 10px 12px;
-  border: 1.5px solid rgba(33, 28, 44, 0.3);
-  border-radius: var(--radius-sm);
-  background: var(--ak-cream);
-}
 .admin-form input[type='number'] {
   width: 130px;
-}
-.admin-textarea {
-  width: 100%;
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 0.85rem;
 }
 
 /* ---------- history table ---------- */
@@ -179,4 +166,214 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* each metric's input with a quick link to where the number lives */
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.admin-field-head {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.admin-link {
+  font-weight: 700;
+  color: var(--ak-text-soft);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- growth chart ---------- */
+
+.admin-chart {
+  /* categorical slots 1-3 from the validated default palette */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  width: 100%;
+}
+.admin-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.admin-chart-box {
+  position: relative;
+  width: 100%;
+}
+.admin-chart-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+.chart-grid {
+  stroke: rgba(33, 28, 44, 0.08);
+  stroke-width: 1;
+}
+.chart-base {
+  stroke: rgba(33, 28, 44, 0.3);
+  stroke-width: 1;
+}
+.chart-tick {
+  fill: var(--ak-text-soft);
+  font-size: 12px;
+}
+.chart-name {
+  fill: var(--ak-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.chart-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart-end {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.chart-cross {
+  stroke: rgba(33, 28, 44, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.admin-tooltip {
+  position: absolute;
+  top: 8px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #fff;
+  border: 1px solid rgba(33, 28, 44, 0.15);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 14px rgba(33, 28, 44, 0.12);
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transform: translateX(14px);
+}
+.admin-tooltip[data-flip='left'] {
+  transform: translateX(calc(-100% - 14px));
+}
+
+.admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  width: 100%;
+}
+.admin-seg {
+  display: inline-flex;
+  border: 1.5px solid var(--ak-text);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.admin-seg button {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 7px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ak-text);
+  cursor: pointer;
+}
+.admin-seg button[aria-pressed='true'] {
+  background: var(--ak-black);
+  color: #fff;
+}
+.admin-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.admin-chip,
+.admin-toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-chip {
+  border: 1.5px solid rgba(33, 28, 44, 0.25);
+  border-radius: 999px;
+  padding: 5px 12px 5px 10px;
+}
+.admin-chip:has(input:checked) {
+  border-color: var(--ak-text);
+  background: var(--ak-lavender-50);
+}
+.admin-chip .admin-swatch {
+  margin-right: 0;
+}
+.admin-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.admin-controls input[type='checkbox'] {
+  accent-color: var(--ak-black);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.chart-pt {
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.chart-pt.is-hover {
+  stroke-width: 2;
+}
+
+/* ---------- login ---------- */
+
+.admin-login {
+  max-width: 420px;
+  padding-top: 12vh;
+}
+.admin-login h1 {
+  font-size: 1.6rem;
+}
+.admin-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.admin-login-field input {
+  font: inherit;
+  font-weight: 400;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(33, 28, 44, 0.3);
+  border-radius: var(--radius-sm);
+  background: var(--ak-cream);
+}
+.admin-login .admin-message {
+  width: 100%;
 }
