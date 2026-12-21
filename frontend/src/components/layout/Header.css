@@ -65,16 +65,20 @@
 
 .socials {
   display: flex;
+  align-items: center;
   gap: 12px;
   margin-left: 12px;
 }
+
 .socials-always {
   margin-left: auto;
 }
 .socials a {
   color: var(--ak-text);
   display: flex;
+  align-items: center;
 }
+
 .socials a:hover {
   color: var(--ak-mauve);
 }
@@ -104,12 +108,7 @@
   color: var(--ak-mauve);
 }
 
-.socials {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: 12px;
-}
+
 
 @media (max-width: 860px) {
   .main-nav,
