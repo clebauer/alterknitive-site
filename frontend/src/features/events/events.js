@@ -22,7 +22,7 @@ export const events = [
     where: 'Sierra Coffee Group · Lyndhurst, NJ',
     onLanding: true,
     tag: 'in person',
-    short: 'orr monthly in-person meetup. drop in for an hour or stay all afternoon.',
+    short: 'our monthly in-person meetup. drop in for an hour or stay all afternoon.',
     desc: 'our monthly in-person meetup. come for an afternoon, or drop by for an hour; all skill levels welcome, we will teach.',
   },
   {
