@@ -10,6 +10,10 @@ export const events = [
     where: 'Discord · link shared on sign-up',
     whereOnline: 'online · link shared on sign-up',
     virtual: true,
+    urls: [
+      { label: '2nd monday event link', url: 'https://www.meetup.com/alterknitive-fiber-arts-community/events/317406848/' },
+      { label: '4th monday event link', url: 'https://www.meetup.com/alterknitive-fiber-arts-community/events/317406847/' },
+    ],
     onLanding: true,
     tag: 'online',
     short: 'bring whatever you\'re working on. all skill levels, all crafts!',
@@ -21,6 +25,7 @@ export const events = [
     when: '2nd Saturday · 12:00 – 4:00pm',
     where: 'Sierra Coffee Group · Lyndhurst, NJ',
     onLanding: true,
+    urls: [{ label: 'sip & stitch event link', url: 'https://www.meetup.com/alterknitive-fiber-arts-community/events/317898905/' }],
     tag: 'in person',
     short: 'our monthly in-person meetup. drop in for an hour or stay all afternoon.',
     desc: 'our monthly in-person meetup. come for an afternoon, or drop by for an hour; all skill levels welcome, we will teach.',

@@ -13,6 +13,9 @@ import './LandingPage.css'
 
 const landingEvents = events.filter((e) => e.onLanding)
 
+// each event's links; falls back to the meetup group page if none are set in events.js
+const urlsFor = (e) => (e.urls?.length ? e.urls : [{ url: links.meetup.url }])
+
 export default function LandingPage() {
   return (
     <Page title="Home">
@@ -21,8 +24,7 @@ export default function LandingPage() {
           <MemberCount />
           <h1>if you've been craving community, this is the right place for you.</h1>
           <p className="hero-sub">
-            a fiber-arts community for queer, neurodivergent, disabled, and alternative folks;
-            online and in person (in NJ!).
+            a fiber arts community for everyone, centering queer, neurodivergent, and disabled folks
           </p>
           <div className="button-row">
             <a className="btn btn-dark" href="#events">find an event</a>
@@ -37,17 +39,23 @@ export default function LandingPage() {
         <div className="wrap">
           <div className="landing-head">
             <h2>come sit with us</h2>
-            <a href={links.meetup.url} target="_blank" rel="noopener">RSVP on meetup →</a>
           </div>
           <div className="landing-events">
             {landingEvents.map((e) => (
               <div key={e.title} className={`landing-card landing-event accent-${e.color}`}>
-                <span className="landing-tag">{e.tag}</span>
-                <h3>{e.title}</h3>
-                <p className="landing-when">{e.when}</p>
-                <p className="landing-where">{eventWhere(e)}</p>
-                <p className="landing-short">{e.short}</p>
-              </div>
+                  <span className="landing-tag">{e.tag}</span>
+                  <h3>{e.title}</h3>
+                  <p className="landing-when">{e.when}</p>
+                  <p className="landing-where">{eventWhere(e)}</p>
+                  <p className="landing-short">{e.short}</p>
+                  <p className="landing-dates">
+                    {urlsFor(e).map((u) => (
+                      <a key={u.url} href={u.url} target="_blank" rel="noopener">
+                        {u.label || 'event link'} ↗<span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ))}
+                  </p>
+                </div>
             ))}
           </div>
         </div>
